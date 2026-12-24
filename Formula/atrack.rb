@@ -5,55 +5,59 @@
 class Atrack < Formula
   desc "Terminal CLI tool for tracking AI agent interactions"
   homepage "https://github.com/alfaXphoori/AgentTrack"
-  version "0.17.3"
+  version "0.17.4"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.17.3/AgentTrack_Darwin_x86_64.tar.gz"
-      sha256 "e95e25458075eb7f599a92ca458efaca8d001fa873da98394a29d1d0863722d8"
+      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.17.4/AgentTrack_Darwin_x86_64.tar.gz"
+      sha256 "5021ff5c654f0aebccd59779429cd80afca163032142c0114f787e6783092033"
 
       define_method(:install) do
         bin.install "atrack"
         bin.install "scripts/gemiatrack.sh" => "gemiatrack"
         bin.install "scripts/gemini-cli-atrack.sh" => "gemini-cli-atrack"
-        system bin/"atrack", "autostart", "install"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.17.3/AgentTrack_Darwin_arm64.tar.gz"
-      sha256 "c52fa49c2c6cfd8f2d98d7df0f5da322e283dee2a7f58e244d78a0241c1cea09"
+      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.17.4/AgentTrack_Darwin_arm64.tar.gz"
+      sha256 "b3136ea71506f1be5f86b86f63acc7e67bd879dad89f26677233a3a82da627bb"
 
       define_method(:install) do
         bin.install "atrack"
         bin.install "scripts/gemiatrack.sh" => "gemiatrack"
         bin.install "scripts/gemini-cli-atrack.sh" => "gemini-cli-atrack"
-        system bin/"atrack", "autostart", "install"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.17.3/AgentTrack_Linux_x86_64.tar.gz"
-      sha256 "a6f490f6e40ae7f50a342177b71ba40fb3cf3b3ad5cea8ae72f8e6642505941f"
+      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.17.4/AgentTrack_Linux_x86_64.tar.gz"
+      sha256 "9944db1f404bc485184d29ddd9ba33052afc865ff6c89378fba6cc41c7724253"
       define_method(:install) do
         bin.install "atrack"
         bin.install "scripts/gemiatrack.sh" => "gemiatrack"
         bin.install "scripts/gemini-cli-atrack.sh" => "gemini-cli-atrack"
-        system bin/"atrack", "autostart", "install"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.17.3/AgentTrack_Linux_arm64.tar.gz"
-      sha256 "4dbea2dfe13c38e6274a04e29e9f23f96de728a7100479112425ebe91cac4c03"
+      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.17.4/AgentTrack_Linux_arm64.tar.gz"
+      sha256 "c200592ffbf24b0743943a463c9ee7f3d34fd5bca17729413d948544f40b58fa"
       define_method(:install) do
         bin.install "atrack"
         bin.install "scripts/gemiatrack.sh" => "gemiatrack"
         bin.install "scripts/gemini-cli-atrack.sh" => "gemini-cli-atrack"
-        system bin/"atrack", "autostart", "install"
       end
     end
+  end
+
+  def caveats
+    <<~EOS
+      After installing or upgrading, start (or restart) the background watchers
+      and update the Copilot shell hooks with:
+        atrack autostart install
+    EOS
   end
 
   test do
