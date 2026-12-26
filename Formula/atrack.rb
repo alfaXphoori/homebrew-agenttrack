@@ -5,13 +5,13 @@
 class Atrack < Formula
   desc "Terminal CLI tool for tracking AI agent interactions"
   homepage "https://github.com/alfaXphoori/AgentTrack"
-  version "0.18.0"
+  version "0.18.1"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.18.0/AgentTrack_Darwin_x86_64.tar.gz"
-      sha256 "19895971545c7ff4f4aff2871140aae02777216497f3674cb583084ddc65c912"
+      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.18.1/AgentTrack_Darwin_x86_64.tar.gz"
+      sha256 "40c9c66d262c01276bfb87b3aa74599b4cb86eb5b4113c26028b97d184205cff"
 
       define_method(:install) do
         bin.install "atrack"
@@ -20,8 +20,8 @@ class Atrack < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.18.0/AgentTrack_Darwin_arm64.tar.gz"
-      sha256 "3d1efca1cf2840157d6278a75b5b883d6c1ad7a9a01dbb2b7fe1dec0bacdba35"
+      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.18.1/AgentTrack_Darwin_arm64.tar.gz"
+      sha256 "a64fe485caf132aaefc42273c3e59b319912910756556976ca1e25b436f7ff3c"
 
       define_method(:install) do
         bin.install "atrack"
@@ -33,8 +33,8 @@ class Atrack < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.18.0/AgentTrack_Linux_x86_64.tar.gz"
-      sha256 "df79758e0601d40943f3d1fab44f02aa5e79cc5767a6118ad63d8152c7a9dae4"
+      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.18.1/AgentTrack_Linux_x86_64.tar.gz"
+      sha256 "04d436ff54410673e7773dfb33be032f2eabc8fd227ce825ebb32f03146f66c8"
       define_method(:install) do
         bin.install "atrack"
         bin.install "scripts/gemiatrack.sh" => "gemiatrack"
@@ -42,8 +42,8 @@ class Atrack < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.18.0/AgentTrack_Linux_arm64.tar.gz"
-      sha256 "f846ac5bf61fc738ce69882ed324dbe19683ac59a1ce30904e833ee294cee34f"
+      url "https://github.com/alfaXphoori/AgentTrack/releases/download/v0.18.1/AgentTrack_Linux_arm64.tar.gz"
+      sha256 "6972c326f1ef9ea9ad6b732e912384267a050b3fc3e27f180574c2865abf8419"
       define_method(:install) do
         bin.install "atrack"
         bin.install "scripts/gemiatrack.sh" => "gemiatrack"
